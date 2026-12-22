@@ -116,8 +116,17 @@
       '<dl class="total"><dt>Doprava</dt><dd>Zdarma</dd><dt class="big">Celkem</dt><dd class="big">' + kc(total(c)) + '</dd></dl>' +
       '<div class="pay"><a href="index.html#sirky">Vybrat další sirky</a><a class="btn" href="misto-sirek.html">K pokladně</a></div>';
   }
+  // Counts what was in the cart, with nothing about the visitor. The same cart counts once per visit.
+  function countCart() {
+    var d = box.dataset, c = read(); if (!d.countId || !navigator.sendBeacon) return;
+    var text = window.PRODUCTS.filter(function (p) { return c[p.id]; }).map(function (p) { return c[p.id] + 'x ' + p.id; }).join(', ') + ' | ' + total(c) + ' Kč';
+    try { if (sessionStorage.getItem(KEY) === text) return; sessionStorage.setItem(KEY, text); } catch (e) {}
+    var f = new URLSearchParams(); f.set(d.countEntry, text);
+    navigator.sendBeacon('https://docs.google.com/forms/d/e/' + d.countId + '/formResponse', f);
+  }
   if (box) {
     render();
+    box.addEventListener('click', function (e) { if (e.target.closest('.pay .btn')) countCart(); });
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]'); if (!b) return;
       var c = read(), a = b.dataset.act, id = b.dataset.id;

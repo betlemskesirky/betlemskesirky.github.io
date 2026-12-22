@@ -140,8 +140,12 @@ for p in P:
 <section class="others"><h2>K tomu se hodí</h2><div>{others}</div></section>
 ''', 'detail')
 
-page('kosik.html', 'Košík – Betlémské sirky', 'Vaše Betlémské sirky na jednom místě.', '''
-<section class="cart"><h1>Košík</h1><div id="cart"></div><noscript>Košík potřebuje zapnutý JavaScript.</noscript></section>
+# Anonymous cart counter: a second Google Form with one short-answer question. Left empty, nothing is counted.
+COUNT_ID = '1FAIpQLScBRUYbSST2Y_kRqedfkW6H4pKH1101WMTLnG8V73vTYgqqrQ'
+COUNT_ENTRY = 'entry.302762062'
+COUNT = COUNT_ID and COUNT_ENTRY
+page('kosik.html', 'Košík – Betlémské sirky', 'Vaše Betlémské sirky na jednom místě.', f'''
+<section class="cart"><h1>Košík</h1><div id="cart"{f' data-count-id="{COUNT_ID}" data-count-entry="{COUNT_ENTRY}"' if COUNT else ''}></div><noscript>Košík potřebuje zapnutý JavaScript.</noscript></section>
 ''')
 
 # Waiting list: Google Form id (the part after /d/e/ in its public link) and the id of its e-mail question
@@ -179,7 +183,7 @@ page('misto-sirek.html', 'Místo sirek – Betlémské sirky', 'Betlémské sirk
   <p class="lead" id="revealtext">Peníze, které jste za ně chtěli dát, ale můžou zahřát jinde. Vyberte si kde.</p>
   <ul>{rows}
   </ul>
-  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, {DATA} a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.</p>
+  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, {DATA} a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.{' Obsah košíků počítáme anonymně, bez jmen a e-mailů, jen ze zvědavosti.' if COUNT else ''}</p>
 </section>{WAIT}
 ''')
 (HERE / 'assets/logo.svg').write_text(JAR.replace('<svg class="jar"', '<svg xmlns="http://www.w3.org/2000/svg"'), encoding='utf-8')
