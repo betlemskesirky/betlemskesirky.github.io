@@ -144,6 +144,26 @@ page('kosik.html', 'Košík – Betlémské sirky', 'Vaše Betlémské sirky na 
 <section class="cart"><h1>Košík</h1><div id="cart"></div><noscript>Košík potřebuje zapnutý JavaScript.</noscript></section>
 ''')
 
+# Waiting list: Google Form id (the part after /d/e/ in its public link) and the id of its e-mail question
+# (entry.NNN from a pre-filled link). Without them the section is left out.
+FORM_ID = '1FAIpQLSeS-Dvv4pK453aV6R9ee-fjp7V06qfT9Ou8jFzr2f50JS4VDQ'
+FORM_ENTRY = 'entry.294303216'
+WAIT = f'''
+<section class="wait">
+  <img src="assets/img/zapalovac.webp" alt="Hořící červený Betlémský zapalovač vedle krabičky Betlémských sirek" width="1190" height="1190">
+  <div>
+    <h2>Opravdu toužíte po Betlémských sirkách?</h2>
+    <p>Nechte nám e-mail. Napíšeme vám hned, jak je začneme nabízet, ideálně včas před sezónou 2027. Možná bude i Betlémský zapalovač.</p>
+    <form id="wait" action="https://docs.google.com/forms/d/e/{FORM_ID}/formResponse" method="post" target="_blank">
+      <label for="mail">E-mail</label>
+      <div class="field"><input id="mail" name="{FORM_ENTRY}" type="email" autocomplete="email" required maxlength="200"><button class="btn" type="submit">Dejte mi vědět</button></div>
+      <p role="status" id="waitmsg"></p>
+    </form>
+    <p class="note">E-mail použijeme jen na zprávu o Betlémských sirkách. Uloží se v Google Forms a nejpozději na konci roku 2027 ho smažeme.</p>
+  </div>
+</section>''' if FORM_ID and FORM_ENTRY else ''
+DATA = 'žádné peníze nevybíráme, e-mail si uložíme, jen když nám ho sami necháte,' if WAIT else 'žádné peníze ani údaje nevybíráme'
+
 ORG = [
  ('childrens-relief-bethlehem', "Children's Relief Bethlehem", 'Děti v Betlémě', 'Provozuje Caritas Baby Hospital, dětskou nemocnici přímo v Betlémě. Ročně ošetří desítky tisíc dětí. Přispívá se převodem na účet uvedený na webu.', 'https://www.kinderhilfe-bethlehem.ch/en', 230),
  ('clovek-v-tisni', 'Člověk v tísni', 'Lidé na Ukrajině', 'Sbírka SOS Ukrajina opravuje domy poničené raketami, obnovuje vytápění a dodává palivo a deky.', 'https://www.clovekvtisni.cz/darujte/jednorazove?accountId=7', 165),
@@ -159,7 +179,7 @@ page('misto-sirek.html', 'Místo sirek – Betlémské sirky', 'Betlémské sirk
   <p class="lead" id="revealtext">Peníze, které jste za ně chtěli dát, ale můžou zahřát jinde. Vyberte si kde.</p>
   <ul>{rows}
   </ul>
-  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, žádné peníze ani údaje nevybíráme a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.</p>
-</section>
+  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, {DATA} a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.</p>
+</section>{WAIT}
 ''')
 (HERE / 'assets/logo.svg').write_text(JAR.replace('<svg class="jar"', '<svg xmlns="http://www.w3.org/2000/svg"'), encoding='utf-8')

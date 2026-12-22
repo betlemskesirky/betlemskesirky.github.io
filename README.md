@@ -1,7 +1,8 @@
 # Betlémské sirky
 
 Vánoční žert: e-shop, který nic neprodává a místo nákupu vás pošle přispět na charitu.
-Statický web bez závislostí. Nesbírá žádné údaje ani platby, košík zůstává jen ve vašem prohlížeči.
+Statický web bez závislostí. Nevybírá žádné platby a košík zůstává jen ve vašem prohlížeči.
+E-mail se ukládá, jen když ho někdo sám zapíše do waiting listu (Google Forms).
 
 Texty produktů jsou v `assets/products.js`, texty stránek v `build.py`. Po změně spusťte `python3 build.py`.
 

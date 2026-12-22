@@ -130,6 +130,16 @@
     });
   }
 
+  // Waiting list. Google Forms gives no readable answer, so only a network failure can be detected.
+  var wait = $('#wait');
+  if (wait && window.fetch) wait.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = $('button', wait), msg = $('#waitmsg'); b.disabled = true; msg.textContent = 'Odesíláme…';
+    fetch(wait.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(wait)) }).then(function () {
+      $('.field', wait).hidden = true; $('label', wait).hidden = true; msg.textContent = 'Máme vás. Ozveme se, jakmile budou sirky.';
+    }).catch(function () { b.disabled = false; msg.textContent = 'E-mail se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu.'; });
+  });
+
   // Reveal page
   var rt = $('#revealtext'), sum = total(read());
   if (rt && sum) rt.textContent = kc(sum) + ', které jste za ně chtěli dát, ale můžou zahřát jinde. Vyberte si kde.';
