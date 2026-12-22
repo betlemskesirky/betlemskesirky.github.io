@@ -146,8 +146,8 @@ page('kosik.html', 'Košík – Betlémské sirky', 'Vaše Betlémské sirky na 
 
 ORG = [
  ('childrens-relief-bethlehem', "Children's Relief Bethlehem", 'Děti v Betlémě', 'Provozuje Caritas Baby Hospital, dětskou nemocnici přímo v Betlémě. Ročně ošetří desítky tisíc dětí. Přispívá se převodem na účet uvedený na webu.', 'https://www.kinderhilfe-bethlehem.ch/en', 230),
- ('lekari-bez-hranic', 'Lékaři bez hranic', 'Lidé v Palestině', 'Palestinští kolegové Lékařů bez hranic léčí v Gaze zraněné, starají se o podvyživené děti a operují.', 'https://www.darujme.cz/pomoc-palestina', 230),
  ('clovek-v-tisni', 'Člověk v tísni', 'Lidé na Ukrajině', 'Sbírka SOS Ukrajina opravuje domy poničené raketami, obnovuje vytápění a dodává palivo a deky.', 'https://www.clovekvtisni.cz/darujte/jednorazove?accountId=7', 165),
+ ('lekari-bez-hranic', 'Lékaři bez hranic', 'Lidé v Palestině', 'Palestinští kolegové Lékařů bez hranic léčí v Gaze zraněné, starají se o podvyživené děti a operují.', 'https://www.darujme.cz/pomoc-palestina', 230),
  ('armada-spasy', 'Armáda spásy', 'Lidé bez domova', 'Nocleženka za 100 Kč zaplatí jednomu člověku noc v teple, polévku a možnost se umýt.', 'https://noclezenka.cz/', 105),
  ('skaut', 'Junák – český skaut', 'Ti, kdo světlo opravdu nosí', 'Betlémské světlo rozvážejí po Česku skauti a skautky. Jako patron je podpoříte pravidelným měsíčním darem.', 'https://www.skaut.cz/patroni-skautingu/', 200),
 ]
