@@ -183,7 +183,7 @@ page('misto-sirek.html', 'Místo sirek – Betlémské sirky', 'Betlémské sirk
   <p class="lead" id="revealtext">Peníze, které jste za ně chtěli dát, ale můžou zahřát jinde. Vyberte si kde.</p>
   <ul>{rows}
   </ul>
-  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, {DATA} a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.{' Obsah košíků počítáme anonymně, bez jmen a e-mailů, jen ze zvědavosti.' if COUNT else ''}</p>
+  <p class="note">Betlémské sirky jsou vánoční žert. Nic neprodáváme, {DATA} a s uvedenými organizacemi nejsme nijak propojení. Tlačítko vás vezme rovnou na jejich web a celý dar jde jim.</p>
 </section>{WAIT}
 ''')
 (HERE / 'assets/logo.svg').write_text(JAR.replace('<svg class="jar"', '<svg xmlns="http://www.w3.org/2000/svg"'), encoding='utf-8')
