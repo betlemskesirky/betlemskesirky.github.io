@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .out .flame,.out .core{transform:scale(.1);opacity:0}
 .out .head{fill:#3A2A24}
 @media (prefers-reduced-motion:no-preference){
+  .lit .tm .flame{animation:f 1.3s ease-in-out infinite alternate}
   .strike:not(.out) .flame{animation:f 1.7s ease-in-out infinite alternate}
   .strike:not(.out) .core{animation:f 1.1s ease-in-out infinite alternate-reverse}
 }
@@ -61,7 +62,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .band{background:#E6F2ED;overflow:hidden}
 .bandtext{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,5vw,6rem);align-items:end;padding:clamp(3rem,7vw,7rem) var(--pad) clamp(1rem,2vw,2rem)}
 .bandtext p{margin:0;font-size:1.15rem}
-.band>img{width:100%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.try{display:none}
+.band img{width:100%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
 
 .compare,.faq{padding:clamp(4rem,8vw,8rem) var(--pad) 0}
 .scroll{overflow-x:auto;margin-top:2rem}
@@ -141,7 +143,42 @@ footer p{margin:0;max-width:52ch;font-size:.95rem}
   .cards{grid-template-columns:1fr;gap:2.5rem}
   .star{right:.6rem;top:.6rem}
   .bandtext,.faq,.product{grid-template-columns:1fr}
-  .band>img{width:165%;max-width:none;margin-left:-42%}
+  .hero{padding-top:1rem}
+  .claim{font-size:min(4.45vw,1.6rem);white-space:nowrap}
+  .bandtext{gap:1rem;padding-bottom:0}
+  .bandtext p{font-size:1.0625rem}
+
+  .compare table{min-width:0;display:block;font-size:1.0625rem}
+  .scroll{overflow:visible;margin-top:1.25rem}
+  .compare thead,.compare tbody{display:block}
+  .compare tr{display:grid;grid-template-columns:1fr 1fr;column-gap:1.25rem;border-bottom:1px solid var(--linka);padding:.85rem 0}
+  .compare td,.compare th{border:0;padding:0}
+  .compare thead td{display:none}
+  .compare thead tr{position:sticky;top:0;background:#fff;border-color:var(--jedle);z-index:1}
+  .compare thead th{font-size:1.2rem}
+  .compare tbody th{grid-column:1/-1;font-size:.95rem;margin-bottom:.15rem}
+
+  .try{display:block;background:var(--cervena);color:#fff;padding:3rem 0 1.4rem;position:relative;overflow:hidden;text-align:center;-webkit-user-select:none;user-select:none}
+  .try p{margin:.6rem auto 0;padding:0 var(--pad);min-height:3.2em}
+  .try p a{font-weight:600}
+  .try h2,.try p{position:relative;z-index:1}
+  .striker{all:unset;display:block;position:relative;width:100%;height:17rem;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .striker::before{content:"";position:absolute;inset:auto 0 0;height:5.5rem;background:radial-gradient(circle at 3px 3px,#5B2A24 1.4px,transparent 1.8px) 0 0/9px 9px,radial-gradient(circle at 3px 3px,#5B2A24 1.4px,transparent 1.8px) 4.5px 4.5px/9px 9px,#35130F}
+  .striker:focus-visible::before{outline:3px solid #fff;outline-offset:-6px}
+  .glow{position:absolute;left:50%;top:1rem;width:30rem;height:30rem;margin:-15rem;border-radius:50%;background:radial-gradient(circle,#FFC93Cbb,#FFC93C00 68%);opacity:0;transition:opacity .5s;pointer-events:none}
+  .tm{position:absolute;left:0;top:0;width:30px;height:150px;overflow:visible;transform-origin:15px 13px;transform:translate(var(--x,60px),13.4rem) rotate(212deg);transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+  .drag .tm{transition:none}
+  .tm .head{fill:#8E0F15}
+  .tm .flame,.tm .core{transform:scale(0);opacity:0}
+  .tm .burn{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0}
+  .lit .tm{transform:translate(calc(50vw - 15px),3.6rem) rotate(0)}
+  .lit .glow{opacity:1}
+  .lit .tm .flame,.lit .tm .core{transform:none;opacity:1}
+  .lit .tm .head,.gone .tm .head{fill:#2B1D18}
+  .lit .tm .burn{transform:scaleY(.5);transition:transform 15s linear}
+  .gone .tm{transform:translate(calc(50vw - 15px),3.6rem) rotate(0);opacity:0;transition:opacity 1.2s .5s}
+  .gone .tm .burn{transform:scaleY(.5)}
+  .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--plamen);pointer-events:none}
   .top nav a:not(.cartlink){display:none}
   .line{grid-template-columns:5rem 1fr auto}
   .line .qty{grid-column:2}.line .sum{grid-column:3;grid-row:1}

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Generates the static pages. Shared header/footer live here; edit texts and run: python3 build.py"""
-import json, re, pathlib
+import hashlib, json, re, pathlib
 HERE = pathlib.Path(__file__).parent
 JAR = '''<svg class="jar" viewBox="0 0 40 48" aria-hidden="true"><g stroke="#D9A95F" stroke-width="2.6"><path d="M13 40 14.5 8M20 41V5.5M27 40 25.5 8"/></g><g fill="#C4161C"><ellipse cx="14.4" cy="7" rx="2.7" ry="3.7"/><ellipse cx="20" cy="4.4" rx="2.7" ry="3.7"/><ellipse cx="25.6" cy="7" rx="2.7" ry="3.7"/></g><path d="M9 14.5h22M11 14.5v3.2c0 1.6-5 2.6-5 7.300V41a4.500 4.500 0 0 0 4.500 4.500h19A4.500 4.500 0 0 0 34 41V25c0-4.700-5-5.700-5-7.300v-3.200" fill="none" stroke="#0F4A38" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'''
+
+def asset(path):
+    """Version the URL so phones never keep an old stylesheet or script."""
+    return f'assets/{path}?v=' + hashlib.md5((HERE / 'assets' / path).read_bytes()).hexdigest()[:8]
 
 def page(name, title, desc, body, cls=''):
     html = f'''<!doctype html>
@@ -18,7 +22,7 @@ def page(name, title, desc, body, cls=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://betlemskesirky.github.io/assets/img/sdileni.jpg">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="{asset('style.css')}">
 </head>
 <body class="{cls}">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -37,8 +41,8 @@ def page(name, title, desc, body, cls=''):
   <a class="brand" href="index.html">{JAR}<span>Betlémské sirky</span></a>
   <p>Sirky nepatří dětem do rukou. Hořící svíčku nenechávejte bez dozoru, ani když je z Betléma.</p>
 </footer>
-<script src="assets/products.js"></script>
-<script src="assets/app.js"></script>
+<script src="{asset('products.js')}"></script>
+<script src="{asset('app.js')}"></script>
 </body>
 </html>
 '''
@@ -63,6 +67,8 @@ cards = ''.join(f'''
 
 MATCH_L = '''<button class="strike" type="button" aria-label="Sfouknout sirku"><svg viewBox="0 0 30 128" aria-hidden="true"><path class="flame" d="M15 2C19 14 26 20 26 32a11 11 0 0 1-22 0C4 22 12 15 15 2Z"/><path class="core" d="M15 17c2 6 6 9 6 16a6 6 0 0 1-12 0c0-6 4-9 6-16Z"/><rect x="6" y="44" width="18" height="84" fill="#DDB06C"/><rect x="18" y="44" width="6" height="84" fill="#C4934F"/><path class="head" d="M15 29c7.500 0 12 6 12 13s-4 14-12 14S3 49 3 42s4.500-13 12-13Z"/></svg></button>'''
 
+TRY_MATCH = '''<svg class="tm" viewBox="0 0 30 150" aria-hidden="true"><path class="flame" d="M15-34C21-16 31-7 31 8a16 16 0 0 1-32 0C-1-7 9-16 15-34Z"/><path class="core" d="M15-10c3 8 9 12 9 21a9 9 0 0 1-18 0c0-9 6-13 9-21Z"/><rect x="9.500" y="16" width="11" height="134" fill="#E9BE7C"/><rect x="16.500" y="16" width="4" height="134" fill="#C4934F"/><rect class="burn" x="9.500" y="16" width="11" height="134" fill="#2B1D18"/><path class="head" d="M15 2c5.500 0 9 5 9 11s-3 12-9 12-9-6-9-12S9.500 2 15 2Z"/></svg>'''
+
 page('index.html', 'Betlémské sirky', 'Bojíte se, že vám zhasne betlémské světlo? Pořiďte si Betlémské sirky.', f'''
 <section class="hero">
   <p class="claim">Bojíte se, že vám zhasne betlémské světlo?<br>Pořiďte si</p>
@@ -75,19 +81,24 @@ page('index.html', 'Betlémské sirky', 'Bojíte se, že vám zhasne betlémské
     <h2>Udržitelnější forma betlémského světla.</h2>
     <p>Betlémské světlo k vám putuje přes půl Evropy. Stačí jeden závan větru a jeho cesta náhle končí. Betlémské sirky žádný vítr nepřekvapí. Stačí jen škrtnout a zapálit znovu, ve výhodném balení až 120krát. Škrtněte a pokračujte ve Vánocích, jako by se nic nestalo.</p>
   </div>
-  <img src="assets/img/zavarovacka.webp" alt="Zavařovačka plná dlouhých sirek vedle zavařovačky s hořící svíčkou" width="2400" height="1200">
+  <picture><source media="(max-width:820px)" srcset="assets/img/zavarovacka-mobil.webp" width="1200" height="1040"><img src="assets/img/zavarovacka.webp" alt="Zavařovačka plná dlouhých sirek vedle zavařovačky s hořící svíčkou" width="2400" height="1200"></picture>
+</section>
+<section class="try" aria-label="Zkuste si škrtnout">
+  <h2>Zkuste si škrtnout.</h2>
+  <p role="status" id="trytext">Přejeďte prstem po škrtátku.</p>
+  <button class="striker" type="button" aria-label="Škrtnout sirkou"><span class="glow"></span>{TRY_MATCH}</button>
 </section>
 <section class="compare">
   <h2>Co se hodí vám?</h2>
-  <div class="scroll"><table>
-    <thead><tr><td></td><th scope="col">Betlémské světlo</th><th scope="col">Betlémské sirky</th></tr></thead>
+  <div class="scroll"><table role="table">
+    <thead><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Betlémské světlo</th><th scope="col" role="columnheader">Betlémské sirky</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Kdy je k mání</th><td>Pár dní před Vánoci</td><td>Celý rok</td></tr>
-      <tr><th scope="row">Jak ho dostanete domů</th><td>V lucerně, velmi pomalu</td><td>V kapse</td></tr>
-      <tr><th scope="row">Když zafouká</th><td>Zhasne</td><td>Nic</td></tr>
-      <tr><th scope="row">Co když zhasne</th><td>Jdete znovu za skauty</td><td>Vezmete další sirku</td></tr>
-      <tr><th scope="row">Vydrží do příštích Vánoc</th><td>Zatím se to doma nikomu nepovedlo</td><td>Ano, v suchu</td></tr>
-      <tr><th scope="row">Cena</th><td>Zdarma</td><td>K nezaplacení</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Kdy je k mání</th><td role="cell">Pár dní před Vánoci</td><td role="cell">Celý rok</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Jak ho dostanete domů</th><td role="cell">V lucerně, velmi pomalu</td><td role="cell">V kapse</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Když zafouká</th><td role="cell">Zhasne</td><td role="cell">Nic</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Co když zhasne</th><td role="cell">Jdete znovu za skauty</td><td role="cell">Vezmete další sirku</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Vydrží do příštích Vánoc</th><td role="cell">Zatím se to doma nikomu nepovedlo</td><td role="cell">Ano, v suchu</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Cena</th><td role="cell">Zdarma</td><td role="cell">K nezaplacení</td></tr>
     </tbody>
   </table></div>
 </section>

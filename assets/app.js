@@ -26,6 +26,47 @@
     setTimeout(function () { strike.classList.remove('out'); }, 1100);
   });
 
+  // Phone only: strike a match by swiping along the side of the box. It burns for 15 seconds.
+  var box2 = $('.striker');
+  if (box2) (function () {
+    var say = $('#trytext'), left = 40, busy = false, start = null;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function at(x) { box2.style.setProperty('--x', Math.max(0, Math.min(box2.clientWidth - 30, x - 15)) + 'px'); }
+    function sparks(x, n) {
+      if (calm || !box2.animate) return;
+      while (n--) {
+        var s = document.createElement('i'); s.className = 'spark'; s.style.left = x + 'px'; s.style.top = (box2.clientHeight - 48) + 'px'; box2.appendChild(s);
+        s.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (Math.random() * 90 - 45) + 'px,' + (-Math.random() * 80 - 10) + 'px) scale(.2)', opacity: 0 }], { duration: 300 + Math.random() * 350, easing: 'ease-out' }).onfinish = s.remove.bind(s);
+      }
+    }
+    function light(x) {
+      busy = true; start = null; left = left > 1 ? left - 1 : 40;
+      box2.classList.remove('drag'); box2.classList.add('lit'); sparks(x, 16);
+      say.innerHTML = 'Hoří. Na svíčku máte zhruba patnáct vteřin.';
+      setTimeout(function () {
+        box2.classList.replace('lit', 'gone');
+        say.innerHTML = 'Dohořela. V krabičce jich zbývá ' + left + '.<br><a href="basic.html">Vzít celou krabičku</a>';
+        setTimeout(function () { box2.classList.remove('gone'); box2.style.removeProperty('--x'); busy = false; }, 1800);
+      }, 15000);
+    }
+    box2.addEventListener('pointerdown', function (e) {
+      if (busy) return;
+      start = { x: e.clientX, t: e.timeStamp, last: e.clientX }; box2.setPointerCapture(e.pointerId); box2.classList.add('drag'); at(e.clientX);
+    });
+    box2.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      at(e.clientX); if (Math.abs(e.clientX - start.last) > 22) { start.last = e.clientX; sparks(e.clientX, 2); }
+      if (e.timeStamp - start.t > 700) { start.x = e.clientX; start.t = e.timeStamp; }  // too slow, no fire
+      else if (Math.abs(e.clientX - start.x) > box2.clientWidth * .4) light(e.clientX);
+    });
+    function end() {
+      if (!start) return;
+      start = null; box2.classList.remove('drag'); say.textContent = 'Skoro. Zkuste to rychleji a přes celé škrtátko.';
+    }
+    box2.addEventListener('pointerup', end); box2.addEventListener('pointercancel', function () { start = null; box2.classList.remove('drag'); });
+    box2.addEventListener('click', function (e) { if (e.detail === 0 && !busy) light(box2.clientWidth / 2); });  // keyboard and screen readers
+  })();
+
   // Product detail
   var add = $('[data-add]');
   if (add) {
