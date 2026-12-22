@@ -63,7 +63,7 @@ cards = ''.join(f'''
       <span class="pic"><img src="assets/img/{p['images'][0][0]}" alt="{p['images'][0][1]}" width="1190" height="1190">{STAR if p.get('new') else ''}</span>
       <span class="row"><b>{p['name']}</b><b class="price">{p['price']} Kč</b></span>
       <span class="sub">{p['short']}</span>
-    </a>''' for p in P)
+    </a>''' for p in P if not p.get('addon'))  # add-ons are offered in the cart only
 
 MATCH_L = '''<button class="strike" type="button" aria-label="Sfouknout sirku"><svg viewBox="0 0 30 128" aria-hidden="true"><path class="flame" d="M15 2C19 14 26 20 26 32a11 11 0 0 1-22 0C4 22 12 15 15 2Z"/><path class="core" d="M15 17c2 6 6 9 6 16a6 6 0 0 1-12 0c0-6 4-9 6-16Z"/><rect x="6" y="44" width="18" height="84" fill="#DDB06C"/><rect x="18" y="44" width="6" height="84" fill="#C4934F"/><path class="head" d="M15 29c7.500 0 12 6 12 13s-4 14-12 14S3 49 3 42s4.500-13 12-13Z"/></svg></button>'''
 
@@ -117,7 +117,7 @@ page('index.html', 'Betlémské sirky', 'Bojíte se, že vám zhasne betlémské
 for p in P:
     thumbs = ''.join(f'<button type="button" data-img="{i}" aria-label="{a}"{" aria-current=true" if n == 0 else ""}><img src="assets/img/{i}" alt="" width="120" height="120"></button>' for n, (i, a) in enumerate(p['images']))
     specs = ''.join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p['specs'])
-    others = ''.join(f'<a href="{o["id"]}.html"><img src="assets/img/{o["images"][0][0]}" alt="" width="120" height="120"><span><b>{o["name"]}</b><br>{o["price"]} Kč</span></a>' for o in P if o is not p)
+    others = ''.join(f'<a href="{o["id"]}.html"><img src="assets/img/{o["images"][0][0]}" alt="" width="120" height="120"><span><b>{o["name"]}</b><br>{o["price"]} Kč</span></a>' for o in P if o is not p and not o.get('addon'))
     page(p['id'] + '.html', p['name'], p['short'], f'''
 <article class="product">
   <div class="gallery">

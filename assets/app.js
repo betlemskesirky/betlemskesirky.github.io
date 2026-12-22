@@ -89,6 +89,14 @@
 
   // Cart
   var box = $('#cart');
+  // Offer the jar until it is in the cart.
+  function extra(c) {
+    return window.PRODUCTS.filter(function (p) { return p.addon && !c[p.id]; }).map(function (p) {
+      return '<div class="extra"><a href="' + p.id + '.html"><img src="assets/img/' + p.images[0][0] + '" alt="" width="120" height="120"></a>' +
+        '<div><a href="' + p.id + '.html"><b>' + p.name + '</b></a><p>' + p.claim + '</p></div>' +
+        '<div class="offer"><b>' + kc(p.price) + '</b><button class="btn small" type="button" data-act="add" data-id="' + p.id + '" aria-label="Přidat ' + p.name + '">Přidat</button></div></div>';
+    }).join('');
+  }
   function render() {
     var c = read(), ids = window.PRODUCTS.map(function (p) { return p.id; }).filter(function (id) { return c[id]; });
     if (!ids.length) {
@@ -103,6 +111,7 @@
         '<div class="sum">' + kc(p.price * c[id]) + '</div></div>';
     }).join('') +
       (c.basic >= 3 ? '<p class="tip">Tři krabičky basic vyjdou levněji jako balení 3 za cenu 2. <button class="link" type="button" data-act="swap">Vyměnit a ušetřit ' + kc(Math.floor(c.basic / 3) * (3 * byId.basic.price - byId.trojbaleni.price)) + '</button></p>' : '') +
+      extra(c) +
       '<dl class="total"><dt>Doprava</dt><dd>Zdarma</dd><dt class="big">Celkem</dt><dd class="big">' + kc(total(c)) + '</dd></dl>' +
       '<div class="pay"><a href="index.html#sirky">Vybrat další sirky</a><a class="btn" href="misto-sirek.html">Koupit</a></div>';
   }
@@ -112,6 +121,7 @@
       var b = e.target.closest('[data-act]'); if (!b) return;
       var c = read(), a = b.dataset.act, id = b.dataset.id;
       if (a === 'del') delete c[id];
+      else if (a === 'add') c[id] = 1;
       else if (a === 'swap') { var n = Math.floor(c.basic / 3); c.trojbaleni = (c.trojbaleni || 0) + n; c.basic -= 3 * n; }
       else c[id] = Math.max(1, Math.min(99, c[id] + Number(a)));
       write(c); render();

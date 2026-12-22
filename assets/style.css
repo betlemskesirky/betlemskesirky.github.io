@@ -123,6 +123,10 @@ footer p{margin:0;max-width:52ch;font-size:.95rem}
 .link{border:0;background:none;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em;color:var(--tlum)}
 .tip{background:var(--namraza);border-radius:12px;padding:1rem 1.25rem;margin-top:1.5rem;max-width:none}
 .tip .link{color:var(--jedle);font-weight:600}
+.extra{display:grid;grid-template-columns:6.5rem 1fr auto;gap:1.25rem;align-items:center;background:var(--namraza);border-radius:14px;padding:1rem;margin-top:1.5rem}
+.extra img{border-radius:9px}
+.extra p{margin:.15rem 0 0;color:var(--tlum)}
+.offer{display:flex;align-items:center;gap:1.25rem;font-size:1.15rem;white-space:nowrap}
 .total{display:grid;grid-template-columns:1fr auto;gap:.5rem 2rem;margin:2rem 0}
 .total dt,.total dd{margin:0}.total dd{text-align:right}
 .total .big{font:800 2rem/1.2 Gabarito,sans-serif}
@@ -183,6 +187,8 @@ footer p{margin:0;max-width:52ch;font-size:.95rem}
   .line{grid-template-columns:5rem 1fr auto}
   .line .qty{grid-column:2}.line .sum{grid-column:3;grid-row:1}
   .line .qty{justify-self:start}
+  .extra{grid-template-columns:5rem 1fr;gap:.85rem 1rem}
+  .offer{grid-column:1/-1;justify-content:space-between}
   .reveal li a{grid-template-columns:1fr;gap:.9rem;justify-items:start}
   .logo{height:auto;place-items:start}
   .pay .btn{width:100%}

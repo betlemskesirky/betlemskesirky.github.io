@@ -74,5 +74,29 @@ window.PRODUCTS = [
       ["krbove-zavarovacka.webp", "Dlouhé sirky v zavařovačce s etiketou Betlémské sirky"],
       ["krbove-rozmery.webp", "Krabička shora s rozměry 110 × 65 mm, výška 20 mm"]
     ]
+  },
+  {
+    "id": "zavarovacka",
+    "name": "Betlémská zavařovačka",
+    "price": 399,
+    "addon": true,
+    "short": "Betlémské světlo se nosí v zavařovačce. Betlémské sirky taky.",
+    "claim": "Speciální sklenice s etiketou na Betlémské sirky.",
+    "text": [
+      "Poctivá zavařovačka, ve které mají sirky konečně důstojné místo na poličce. Krbové sirky z ní koukají tak akorát, aby šly dobře vytáhnout.",
+      "A když si přece jen dojdete pro betlémské světlo, vložte dovnitř svíčku a doneste ho domů v ní. Sirky mějte pro jistotu v kapse."
+    ],
+    "specs": [
+      ["Výška", "100 mm"],
+      ["Průměr", "79 mm"],
+      ["Objem", "370 ml"],
+      ["Materiál", "Sklo, papírová etiketa"],
+      ["Sirky", "Na obrázku ano, v balení ne"],
+      ["Okurky", "Vejdou se, ale nedoporučujeme"]
+    ],
+    "images": [
+      ["krbove-zavarovacka.webp", "Zavařovačka s etiketou Betlémské sirky, plná dlouhých sirek"],
+      ["zavarovacka-mobil.webp", "Zavařovačka se sirkami vedle zavařovačky s hořící svíčkou"]
+    ]
   }
 ];
