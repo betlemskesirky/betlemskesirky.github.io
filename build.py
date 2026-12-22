@@ -115,13 +115,13 @@ page('index.html', 'Betlémské sirky', 'Bojíte se, že vám zhasne betlémské
 ''', 'home')
 
 for p in P:
-    thumbs = ''.join(f'<button type="button" data-img="{i}" aria-label="{a}"{" aria-current=true" if n == 0 else ""}><img src="assets/img/{i}" alt="" width="120" height="120"></button>' for n, (i, a) in enumerate(p['images']))
+    thumbs = ''.join(f'<button type="button" data-img="{i}" data-note="{note[0] if note else ''}" aria-label="{a}"{" aria-current=true" if n == 0 else ""}><img src="assets/img/{i}" alt="" width="120" height="120"></button>' for n, (i, a, *note) in enumerate(p['images']))
     specs = ''.join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p['specs'])
     others = ''.join(f'<a href="{o["id"]}.html"><img src="assets/img/{o["images"][0][0]}" alt="" width="120" height="120"><span><b>{o["name"]}</b><br>{o["price"]} Kč</span></a>' for o in P if o is not p and not o.get('addon'))
     page(p['id'] + '.html', p['name'], p['short'], f'''
 <article class="product">
   <div class="gallery">
-    <div class="pic"><img id="main" src="assets/img/{p['images'][0][0]}" alt="{p['images'][0][1]}" width="1190" height="1190">{STAR if p.get('new') else ''}</div>
+    <div class="pic"><img id="main" src="assets/img/{p['images'][0][0]}" alt="{p['images'][0][1]}" width="1190" height="1190">{STAR if p.get('new') else ''}<a class="note-pic" id="picnote" href="zavarovacka.html" hidden></a></div>
     <div class="thumbs">{thumbs}</div>
   </div>
   <div class="info">

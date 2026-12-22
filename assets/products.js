@@ -71,7 +71,7 @@ window.PRODUCTS = [
     "images": [
       ["krbove.webp", "Pootevřená zelená krabička Betlémských krbových sirek, před ní dvě dlouhé sirky"],
       ["krbove-hlavicky.webp", "Detail dlouhých sirek v otevřené krabičce"],
-      ["krbove-zavarovacka.webp", "Dlouhé sirky v zavařovačce s etiketou Betlémské sirky"],
+      ["krbove-zavarovacka.webp", "Dlouhé sirky v zavařovačce s etiketou Betlémské sirky", "* Betlémská zavařovačka se prodává zvlášť."],
       ["krbove-rozmery.webp", "Krabička shora s rozměry 110 × 65 mm, výška 20 mm"]
     ]
   },

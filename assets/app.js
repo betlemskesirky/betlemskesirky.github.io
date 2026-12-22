@@ -81,6 +81,7 @@
     document.querySelectorAll('[data-img]').forEach(function (b) {
       b.addEventListener('click', function () {
         $('#main').src = 'assets/img/' + b.dataset.img; $('#main').alt = b.getAttribute('aria-label');
+        $('#picnote').textContent = b.dataset.note; $('#picnote').hidden = !b.dataset.note;
         document.querySelectorAll('[data-img]').forEach(function (x) { x.removeAttribute('aria-current'); });
         b.setAttribute('aria-current', 'true');
       });
