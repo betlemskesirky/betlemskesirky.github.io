@@ -92,7 +92,7 @@ footer p{margin:0;max-width:52ch;font-size:.95rem}
 .product h1{font-size:clamp(2.4rem,4.8vw,4.4rem)}
 .gallery .star{top:1rem;right:1rem}
 .thumbs{display:flex;gap:.75rem;margin-top:.75rem}
-.thumbs button{border:0;background:none;padding:0;border-radius:9px;width:5.5rem}
+.thumbs button{border:0;background:none;padding:0;border-radius:9px;flex:0 1 5.5rem;min-width:0}
 .thumbs img{border-radius:9px}
 .thumbs [aria-current]{box-shadow:0 0 0 3px var(--jedle)}
 .lead{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.4;margin:1rem 0}
