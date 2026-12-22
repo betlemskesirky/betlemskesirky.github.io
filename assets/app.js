@@ -1,0 +1,85 @@
+(function () {
+  'use strict';
+  var KEY = 'betlemske-sirky', mem = {};
+  var byId = {}; window.PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var kc = function (n) { return n.toLocaleString('cs-CZ') + ' Kč'; };
+
+  // Cart lives only in this browser. Unknown or broken values are dropped.
+  function read() {
+    var raw; try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { raw = mem; }
+    var c = {}; Object.keys(raw).forEach(function (k) { var n = Math.floor(raw[k]); if (byId[k] && n > 0) c[k] = Math.min(n, 99); });
+    return c;
+  }
+  function write(c) { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} count(); }
+  function total(c) { return Object.keys(c).reduce(function (s, k) { return s + c[k] * byId[k].price; }, 0); }
+  function count() {
+    var c = read(), n = Object.keys(c).reduce(function (s, k) { return s + c[k]; }, 0), el = $('[data-count]');
+    el.textContent = n; el.hidden = !n;
+  }
+
+  // The match in the headline: blow it out and it lights itself again.
+  var strike = $('.strike');
+  if (strike) strike.addEventListener('click', function () {
+    if (strike.classList.contains('out')) return;
+    strike.classList.add('out');
+    setTimeout(function () { strike.classList.remove('out'); }, 1100);
+  });
+
+  // Product detail
+  var add = $('[data-add]');
+  if (add) {
+    var q = 1, out = $('#qty');
+    document.querySelectorAll('.buy [data-step]').forEach(function (b) {
+      b.addEventListener('click', function () { q = Math.max(1, Math.min(99, q + Number(b.dataset.step))); out.textContent = q; });
+    });
+    add.addEventListener('click', function () {
+      var c = read(), id = add.dataset.add; c[id] = Math.min(99, (c[id] || 0) + q); write(c);
+      $('#added').innerHTML = 'Přidáno. <a href="kosik.html">Přejít do košíku</a>';
+    });
+    document.querySelectorAll('[data-img]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $('#main').src = 'assets/img/' + b.dataset.img; $('#main').alt = b.getAttribute('aria-label');
+        document.querySelectorAll('[data-img]').forEach(function (x) { x.removeAttribute('aria-current'); });
+        b.setAttribute('aria-current', 'true');
+      });
+    });
+  }
+
+  // Cart
+  var box = $('#cart');
+  function render() {
+    var c = read(), ids = window.PRODUCTS.map(function (p) { return p.id; }).filter(function (id) { return c[id]; });
+    if (!ids.length) {
+      box.innerHTML = '<div class="empty"><p class="lead">Zatím tu nic není. Světlo si připravte předem, průvan se neohlašuje.</p><a class="btn" href="index.html#sirky">Vybrat sirky</a></div>';
+      return;
+    }
+    box.innerHTML = ids.map(function (id) {
+      var p = byId[id];
+      return '<div class="line"><a href="' + id + '.html"><img src="assets/img/' + p.images[0][0] + '" alt="" width="120" height="120"></a>' +
+        '<div><a href="' + id + '.html"><b>' + p.name + '</b></a><br><button class="link" type="button" data-act="del" data-id="' + id + '" aria-label="Odebrat ' + p.name + '">Odebrat</button></div>' +
+        '<div class="qty"><button type="button" data-act="-1" data-id="' + id + '" aria-label="Ubrat">−</button><output>' + c[id] + '</output><button type="button" data-act="1" data-id="' + id + '" aria-label="Přidat">+</button></div>' +
+        '<div class="sum">' + kc(p.price * c[id]) + '</div></div>';
+    }).join('') +
+      (c.basic >= 3 ? '<p class="tip">Tři krabičky basic vyjdou levněji jako balení 3 za cenu 2. <button class="link" type="button" data-act="swap">Vyměnit a ušetřit ' + kc(Math.floor(c.basic / 3) * (3 * byId.basic.price - byId.trojbaleni.price)) + '</button></p>' : '') +
+      '<dl class="total"><dt>Doprava</dt><dd>Zdarma</dd><dt class="big">Celkem</dt><dd class="big">' + kc(total(c)) + '</dd></dl>' +
+      '<div class="pay"><a href="index.html#sirky">Vybrat další sirky</a><a class="btn" href="misto-sirek.html">Koupit</a></div>';
+  }
+  if (box) {
+    render();
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      var c = read(), a = b.dataset.act, id = b.dataset.id;
+      if (a === 'del') delete c[id];
+      else if (a === 'swap') { var n = Math.floor(c.basic / 3); c.trojbaleni = (c.trojbaleni || 0) + n; c.basic -= 3 * n; }
+      else c[id] = Math.max(1, Math.min(99, c[id] + Number(a)));
+      write(c); render();
+      var again = id && box.querySelector('[data-act="' + a + '"][data-id="' + id + '"]'); if (again) again.focus();
+    });
+  }
+
+  // Reveal page
+  var rt = $('#revealtext'), sum = total(read());
+  if (rt && sum) rt.textContent = kc(sum) + ', které jste za ně chtěli dát, ale můžou zahřát jinde. Vyberte si kde.';
+  count();
+})();
