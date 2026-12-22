@@ -114,7 +114,7 @@
       (c.basic >= 3 ? '<p class="tip">Tři krabičky basic vyjdou levněji jako balení 3 za cenu 2. <button class="link" type="button" data-act="swap">Vyměnit a ušetřit ' + kc(Math.floor(c.basic / 3) * (3 * byId.basic.price - byId.trojbaleni.price)) + '</button></p>' : '') +
       extra(c) +
       '<dl class="total"><dt>Doprava</dt><dd>Zdarma</dd><dt class="big">Celkem</dt><dd class="big">' + kc(total(c)) + '</dd></dl>' +
-      '<div class="pay"><a href="index.html#sirky">Vybrat další sirky</a><a class="btn" href="misto-sirek.html">Koupit</a></div>';
+      '<div class="pay"><a href="index.html#sirky">Vybrat další sirky</a><a class="btn" href="misto-sirek.html">K pokladně</a></div>';
   }
   if (box) {
     render();
